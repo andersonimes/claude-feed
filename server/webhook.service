@@ -1,0 +1,11 @@
+[Unit]
+Description=Claude Feed webhook listener
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/claude-feed/server/webhook.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
